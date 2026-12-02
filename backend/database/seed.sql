@@ -11,3 +11,8 @@ INSERT INTO rooms (name, type, description, price_per_night, capacity, image_url
 ('Villa Duna Blanca', 'villa', 'De líneas minimalistas y fachada blanca, esta villa está construida casi al borde de la arena, con acceso directo a una playa privada. Su diseño despejado y luminoso combina perfectamente con la ducha exterior junto al jardín, ideal para refrescarte después de un día de sol y mar.', 1350.00, 6, '/images/villa-duna-blanca.jpg', ARRAY['Playa privada', 'Diseño minimalista', 'Ducha exterior']),
 ('Penthouse Obsidiana', 'penthouse', 'En lo más alto de la torre principal, este penthouse combina diseño contemporáneo con una vista de 360° sobre todo el resort. Cuenta con un bar privado para recibir invitados y acceso directo al rooftop, perfecto para disfrutar una copa mientras cae la noche sobre el horizonte.', 1050.00, 3, '/images/penthouse-obsidiana.jpg', ARRAY['Vista 360°', 'Bar privado', 'Acceso a rooftop']),
 ('Residencia Bosque Nativo', 'residencia', 'Rodeada de bosque nativo y alejada del bullicio del resort, esta residencia es un refugio para quienes buscan reconectar con la naturaleza. El spa exterior entre los árboles y la fogata privada por las noches hacen de cada estadía una experiencia íntima, acompañada por senderos privados para explorar el entorno.', 890.00, 5, '/images/residencia-bosque-nativo.jpg', ARRAY['Spa exterior', 'Fogata privada', 'Senderos privados']);
+
+-- Usuario de prueba para la demo (contraseña: demo1234)
+INSERT INTO users (name, email, password_hash) VALUES
+('Usuario Demo', 'demo@demo.cl', '$2a$10$yY656/kLcALKRXEYAsdu9OpTOwSMRqZsa5VQPMjX0yT8H92VmZYKu')
+ON CONFLICT (email) DO NOTHING;

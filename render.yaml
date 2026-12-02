@@ -7,31 +7,8 @@ services:
     buildCommand: npm install
     startCommand: npm start
     envVars:
-      - key: DB_HOST
-        fromDatabase:
-          name: luxury-resort-db
-          property: host
-      - key: DB_PORT
-        fromDatabase:
-          name: luxury-resort-db
-          property: port
-      - key: DB_NAME
-        fromDatabase:
-          name: luxury-resort-db
-          property: database
-      - key: DB_USER
-        fromDatabase:
-          name: luxury-resort-db
-          property: user
-      - key: DB_PASSWORD
-        fromDatabase:
-          name: luxury-resort-db
-          property: password
-      - key: DB_SSL
-        value: "true"
+      # Connection string de la base de datos en Neon (se configura en el panel de Render)
+      - key: DATABASE_URL
+        sync: false
       - key: JWT_SECRET
         generateValue: true
-
-databases:
-  - name: luxury-resort-db
-    plan: free
